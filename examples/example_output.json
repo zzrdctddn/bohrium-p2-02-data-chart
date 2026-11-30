@@ -9,7 +9,9 @@
       "/app/output/chart.pdf",
       "/app/output/chart.png"
     ],
-    "source_map": "data_ledger.json + data_binding.json + legend_map.json"
+    "source_map": "data_ledger.json + data_binding.json + legend_map.json",
+    "build_report": "build_report.json（构建器产物清单：ok/元素数/图层数/missing_source_anchor）",
+    "spec": "spec.json（填入真实材料内容后交给构建器）"
   },
   "evidence_map": {
     "pt-1": {
