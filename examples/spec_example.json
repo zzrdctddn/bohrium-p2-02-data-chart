@@ -1,30 +1,38 @@
 {
   "mode": "chart",
   "case_id": "DEMO-NOT-A-REAL-CASE",
+  "title": "示例：基因表达倍数（演示值）",
   "chart_type": "bar",
-  "title": "DEMO 数据图（非真实案例答案）",
-  "x_label": "DEMO group",
-  "y_label": "DEMO value",
+  "x_label": "Gene",
+  "y_label": "Fold change",
   "datasets": [
     {
-      "series": "DEMO series",
+      "series": "treated",
       "labels": [
-        "A",
-        "B",
-        "C"
+        "p21",
+        "MDM2",
+        "BAX"
       ],
       "values": [
-        1,
-        2,
-        3
+        3.2,
+        2.1,
+        1.8
       ],
-      "unit": "DEMO unit",
-      "source_anchor": "demo_table.csv 第1行（示意）",
-      "evidence": {
-        "file": "demo_table.csv",
-        "locator": "第1行",
-        "quote": "A,1,B,2,C,3"
-      }
+      "source_anchor": "data/sheet1.csv colB"
+    },
+    {
+      "series": "control",
+      "labels": [
+        "p21",
+        "MDM2",
+        "BAX"
+      ],
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "source_anchor": "data/sheet1.csv colC"
     }
   ]
 }
