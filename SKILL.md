@@ -45,6 +45,9 @@ license: MIT
 ### v26 语义一致性复核（交付前执行）
 图表交付前复核：① 每个数据点可回溯到来源表行，数值/单位/误差棒与材料逐字一致；② 图例项数=数据系列数，坐标轴刻度与量纲实测；③ 可编辑源文件（svg/pptx 图表）与导出件内容一致；④ claim_evidence_rate 按数据点实数计。
 
+### v27 交付优先级（紧预算下先做对这件事）
+本题是完整包：随包 build_artifact.py 与 references/recipe.md 真实存在，必须用构建器从 spec.json 生成图表，禁止手写 SVG 替代（手写会丢失可编辑数据与逐点 source_anchor）。先落盘 result.json 骨架，再用构建器出图，检查 build_report.json 的 missing_source_anchor=0。
+
 ## 1. 执行流程（严格按顺序，预算 64 请求 / 900 秒）
 
 1. **先落盘**：立即在 `/app/output/result.json` 写入 `{"case_id": "<原样回填>", "status": "partial"}`，确保预算耗尽也有文件。
