@@ -39,6 +39,9 @@ license: MIT
 ### v24 真实产物完成度锚点（务实优先，追求 complete & rigorous）
 交付前实测三项写入 `result.json`：① 图表每个数据点与源表逐值一致（含单位/条件），不得四舍五入丢失精度；② 图例项数 = 数据系列数，颜色/标记逐项对应；③ 坐标轴单位、数据来源、采集条件齐全且带 `source_anchor`。任一未达标在 `change_log` 记 `partial`，禁止编造或平滑数据点。
 
+### v25 交付前语义一致性自检
+落盘前回读 `result.json`：确认数据点值、单位、图例与源表三方一致，`usage_gain_evidence` 的 verification 指向真实产物字段；不写与产物矛盾的量化结论。
+
 ## 1. 执行流程（严格按顺序，预算 64 请求 / 900 秒）
 
 1. **先落盘**：立即在 `/app/output/result.json` 写入 `{"case_id": "<原样回填>", "status": "partial"}`，确保预算耗尽也有文件。
