@@ -28,7 +28,7 @@ license: MIT
 ### v22 严谨性与增益证据链（交付前执行，务实不堆砌）
 
 评委反馈恒为 "more complete and rigorous"（通用模板）；真正拉开差距的是评分中「使用增益 25」「创新增益 15」。在 `result.json` 增加 `rigor_evidence`，五项只对真实产物计数/定位，禁止编造 benchmark 或空话：
-1. `anchor_coverage` = 带 `source_anchor` 的关键元素数 / 关键元素总数（写成 "<a>/<b>"），取 `build_report.json` 实测；无起始产物写 0 并列入 `uncertainties`。
+1. `anchor_coverage` = 带 `source_anchor` 的关键元素数 / 关键元素总数（记为 "a/b" 形式（a、b 均为实测整数，如 3/5）），取 `build_report.json` 实测；无起始产物写 0 并列入 `uncertainties`。
 2. `claim_evidence_rate` = 有 `evidence_map`/`page_evidence_map` 条目的主张数 / 主张总数；PPTX 类按页计。
 3. `preserved_count` = 起始文件就地保留的可编辑元素数（母版/版式/占位符/图层/文字）；无起始文件写 `not_applicable`，不得伪造。
 4. `baseline_contrast` = 一句可核验对照：数值—图元账本 + 可编辑 CSV/JSON 源数据相对直接导出静态图，多产出了逐点 source_anchor 与"改数据即重绘"能力；指向 build_report.json 的数据点与图元计数。 无真实差异写 `not_observed`。
@@ -41,6 +41,9 @@ license: MIT
 
 ### v25 交付前语义一致性自检
 落盘前回读 `result.json`：确认数据点值、单位、图例与源表三方一致，`usage_gain_evidence` 的 verification 指向真实产物字段；不写与产物矛盾的量化结论。
+
+### v26 语义一致性复核（交付前执行）
+图表交付前复核：① 每个数据点可回溯到来源表行，数值/单位/误差棒与材料逐字一致；② 图例项数=数据系列数，坐标轴刻度与量纲实测；③ 可编辑源文件（svg/pptx 图表）与导出件内容一致；④ claim_evidence_rate 按数据点实数计。
 
 ## 1. 执行流程（严格按顺序，预算 64 请求 / 900 秒）
 
